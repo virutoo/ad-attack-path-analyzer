@@ -1,0 +1,26 @@
+{
+  "format": "synthetic-ad/v1",
+  "domains": [
+    { "name": "corp.example" }
+  ],
+  "users": [
+    { "name": "alice@corp.example", "domain": "corp.example", "enabled": true, "admin_count": false, "spn": [] },
+    { "name": "bob@corp.example", "domain": "corp.example", "enabled": true, "admin_count": false, "spn": [] },
+    { "name": "svc-backup@corp.example", "domain": "corp.example", "enabled": true, "admin_count": false, "spn": ["backup/corp.example"] }
+  ],
+  "groups": [
+    { "name": "Domain Users@corp.example", "domain": "corp.example", "admin_count": false },
+    { "name": "Backup Operators@corp.example", "domain": "corp.example", "admin_count": false },
+    { "name": "Domain Admins@corp.example", "domain": "corp.example", "admin_count": true }
+  ],
+  "computers": [
+    { "name": "ws01.corp.example", "domain": "corp.example", "enabled": true, "is_dc": false },
+    { "name": "dc01.corp.example", "domain": "corp.example", "enabled": true, "is_dc": true }
+  ],
+  "relationships": [
+    { "source": "user:alice@corp.example", "target": "group:Domain Users@corp.example", "rel_type": "member_of" },
+    { "source": "user:bob@corp.example", "target": "group:Domain Users@corp.example", "rel_type": "member_of" },
+    { "source": "user:svc-backup@corp.example", "target": "group:Backup Operators@corp.example", "rel_type": "member_of" },
+    { "source": "group:Backup Operators@corp.example", "target": "group:Domain Admins@corp.example", "rel_type": "member_of" }
+  ]
+}

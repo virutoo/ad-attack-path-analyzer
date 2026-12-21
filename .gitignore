@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Environment / secrets
+.env
+.env.*
+!/frontend/.env.example
+/.claude/
+/.codex/
+/.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+/config.toml
+
+# Generated artifacts
+reports/
+*.report.json
+/analysis-*.json
+/analysis-*.html
+/docs/handoff-report.md
+/graphify-out/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Datasets (never commit real directory exports; keep the directory itself)
+/data/*
+!/data/.gitkeep
+!/data/examples/
+/data/examples/*
+!/data/examples/normal-domain.synthetic.json
+!/data/examples/risky-domain.synthetic.json
+!/data/examples/invalid-domain.synthetic.json
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

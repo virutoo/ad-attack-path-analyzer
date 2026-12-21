@@ -1,0 +1,26 @@
+# AD Attack Path Analyzer — example configuration
+#
+# The backend reads configuration from environment variables prefixed with
+# ADAPA_; this file documents the available keys.
+#
+# Usage:
+#   ADAPA_HOST=127.0.0.1 ADAPA_PORT=8000 adapa-serve
+
+# Address the API binds to. Default "127.0.0.1" (local only).
+host = "127.0.0.1"
+
+# Port the API listens on. Default 8000.
+port = 8000
+
+# Comma-separated CORS origins allowed to call the API, or "*" for all
+# (development only). Default matches the Vite dev server.
+cors_origins = "http://localhost:5173,http://127.0.0.1:5173"
+
+# Maximum accepted upload size in bytes. Default 50 MiB.
+max_upload_bytes = 52428800
+
+# Directory where imported datasets are stored. Default "data".
+data_dir = "data"
+
+# Directory where generated reports are written. Default "reports".
+reports_dir = "reports"

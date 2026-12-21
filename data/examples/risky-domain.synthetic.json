@@ -1,0 +1,32 @@
+{
+  "format": "synthetic-ad/v1",
+  "domains": [
+    { "name": "corp.example" }
+  ],
+  "users": [
+    { "name": "alice@corp.example", "domain": "corp.example", "enabled": true, "admin_count": false, "spn": [] },
+    { "name": "helpdesk@corp.example", "domain": "corp.example", "enabled": true, "admin_count": false, "spn": [] },
+    { "name": "svc-sql@corp.example", "domain": "corp.example", "enabled": true, "admin_count": false, "spn": ["MSSQLSvc/db.corp.example"] }
+  ],
+  "groups": [
+    { "name": "Helpdesk@corp.example", "domain": "corp.example", "admin_count": false },
+    { "name": "SQL Admins@corp.example", "domain": "corp.example", "admin_count": false },
+    { "name": "Domain Admins@corp.example", "domain": "corp.example", "admin_count": true }
+  ],
+  "computers": [
+    { "name": "dc01.corp.example", "domain": "corp.example", "enabled": true, "is_dc": true },
+    { "name": "db01.corp.example", "domain": "corp.example", "enabled": true, "is_dc": false }
+  ],
+  "relationships": [
+    { "source": "user:helpdesk@corp.example", "target": "group:Helpdesk@corp.example", "rel_type": "member_of" },
+    { "source": "user:svc-sql@corp.example", "target": "group:SQL Admins@corp.example", "rel_type": "member_of" },
+
+    { "source": "group:Helpdesk@corp.example", "target": "group:Domain Admins@corp.example", "rel_type": "generic_all" },
+    { "source": "user:helpdesk@corp.example", "target": "user:alice@corp.example", "rel_type": "write_dacl" },
+    { "source": "user:svc-sql@corp.example", "target": "group:Domain Admins@corp.example", "rel_type": "add_member" },
+    { "source": "group:SQL Admins@corp.example", "target": "domain:corp.example", "rel_type": "dcsync" },
+    { "source": "group:Domain Admins@corp.example", "target": "domain:corp.example", "rel_type": "dcsync" },
+    { "source": "group:Helpdesk@corp.example", "target": "group:SQL Admins@corp.example", "rel_type": "owners" },
+    { "source": "user:helpdesk@corp.example", "target": "user:svc-sql@corp.example", "rel_type": "has_sid_history" }
+  ]
+}

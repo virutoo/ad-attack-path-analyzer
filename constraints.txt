@@ -1,0 +1,2 @@
+# FastAPI runtime dependency. Keep the audited patch for reproducible installs.
+opentelemetry-api==1.45.2
